@@ -1,0 +1,41 @@
+[package]
+name = "tenslib-node"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+description = "tenslib for Node: language models run in process (chat, tools, structured output, embeddings), from GGUF files and Hugging Face directories."
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+default = ["cuda"]
+# NVIDIA GPUs. Needs no CUDA toolkit to build and no GPU to run: the kernels are PTX the driver compiles, and
+# without NVIDIA's driver the models run on the CPU.
+cuda = ["tenslib/cuda", "tensserve/cuda"]
+
+[dependencies]
+# The models, with downloads from the Hugging Face Hub. Until tenslib's first release on crates.io these name gitea's
+# mains by commit, as the tens libraries name each other between releases; the release names crates.io's versions.
+tenslib = { version = "0.1.0", features = ["hub"] }
+# The OpenAI-compatible chat, embeddings and reranking over a tenslib session (the engine `tensrun serve` uses), and
+# the API's types it takes and gives.
+tensserve = { version = "0.1.0" }
+serde_json = "1"
+# Model.open's options, read strictly into a struct.
+serde = { version = "1", features = ["derive"] }
+# Node-API: the native module, its classes and its tasks on libuv's thread pool.
+napi = { version = "3", default-features = false, features = ["napi8"] }
+napi-derive = "3"
+
+[build-dependencies]
+napi-build = "2"
+
+[lints.rust]
+missing_docs = "deny"
+
+[lints.clippy]
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"

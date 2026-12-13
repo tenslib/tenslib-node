@@ -1,0 +1,55 @@
+{
+  "name": "tenslib",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Language models run in your own Node process: chat with streaming, tools and structured output, embeddings and reranking, from GGUF files and Hugging Face directories, on the CPU or an NVIDIA GPU.",
+  "main": "tenslib.js",
+  "types": "tenslib.d.ts",
+  "files": [
+    "tenslib.js",
+    "tenslib.d.ts",
+    "index.js",
+    "index.d.ts",
+    "THIRD-PARTY-LICENSES.txt",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tenslib/tenslib-node"
+  },
+  "keywords": [
+    "llm",
+    "gguf",
+    "inference",
+    "chat",
+    "embeddings",
+    "cuda",
+    "napi"
+  ],
+  "engines": {
+    "node": ">= 18"
+  },
+  "napi": {
+    "binaryName": "tenslib",
+    "targets": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc"
+    ],
+    "packageName": "@tenslib/tenslib"
+  },
+  "scripts": {
+    "build": "napi build --platform --release",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "3.12.0",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,161 @@
+# Each version tag pushed here (v0.1.0) is released: the native module built for each platform and tested there, a
+# GitHub Release made (titled "tenslib-node <version>", its text that version's section of CHANGELOG.md, with the
+# modules), and npm given the platform packages (@tenslib/tenslib-<platform>, each holding its module) and the package
+# `tenslib`, which names them as optional dependencies so that npm installs the one that matches.
+#
+# - Linux modules are built with napi-rs's cross toolchain (--use-napi-cross: glibc 2.17), so that they load on old
+#   distributions too; the AArch64 one is built on x86-64 and tested on an AArch64 runner. macOS is built without the
+#   `cuda` feature (no NVIDIA GPUs there); the Intel macOS module is built on Apple silicon and not run.
+# - npm takes the packages with provenance; the token is the secret NPM_TOKEN of the environment `npm`. Nothing is
+#   published unless every module's tests passed, the tag is package.json's version, and the Release was made.
+# - A tag whose push made no run can be released by hand: Actions, "release", "Run workflow", with the tag. With
+#   "publish" off, a run builds and tests every platform and stops there: a rehearsal, on a branch, before tagging.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The tag to release (v0.1.0). For a rehearsal, before the tag exists: main"
+        required: true
+      publish:
+        description: "Publish (the Release, and the registries); off for a rehearsal: build and test only"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, flags: "--use-napi-cross", test: true }
+          - { os: ubuntu-latest, target: aarch64-unknown-linux-gnu, flags: "--use-napi-cross", test: false }
+          - { os: macos-latest, target: aarch64-apple-darwin, flags: "--no-default-features", test: true }
+          - { os: macos-latest, target: x86_64-apple-darwin, flags: "--no-default-features", test: false }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, flags: "", test: true }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: the toolchain of rust-toolchain.toml, with the target
+        run: |
+          rustup toolchain install
+          rustup target add ${{ matrix.target }}
+          rustc --version
+      - name: the module
+        run: |
+          npm ci --no-audit --no-fund
+          npx napi build --platform --release --target ${{ matrix.target }} ${{ matrix.flags }}
+          ls *.node
+      - name: its tests
+        if: matrix.test
+        run: node --test tests/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bindings-${{ matrix.target }}
+          path: "*.node"
+  test-linux-arm64:
+    needs: [build]
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/download-artifact@v4
+        with:
+          name: bindings-aarch64-unknown-linux-gnu
+      - name: its tests
+        run: |
+          npm ci --no-audit --no-fund
+          node --test tests/
+  release:
+    needs: [build, test-linux-arm64]
+    if: github.event_name == 'push' || inputs.publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bindings-*
+          path: files
+          merge-multiple: true
+      - name: the Release, from CHANGELOG.md, with the modules
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          version=${TAG#v}
+          [ "$(node -p 'require("./package.json").version')" = "$version" ] ||
+            { echo "package.json's version is not $version" >&2; exit 1; }
+          awk -v v="## $version" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md | sed -e '/./,$!d' > "$RUNNER_TEMP/notes.md"
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
+            echo "CHANGELOG.md has no section \"## $version\"" >&2
+            exit 1
+          fi
+          ls files
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" files/* --clobber
+          else
+            gh release create "$TAG" --verify-tag --title "tenslib-node $version" --notes-file "$RUNNER_TEMP/notes.md" files/*
+          fi
+  npm:
+    needs: [release]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bindings-*
+          path: artifacts
+      - name: the platform packages, then `tenslib`
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"
+        run: |
+          npm ci --no-audit --no-fund
+          npx napi create-npm-dirs
+          npx napi artifacts
+          # The licences go in each platform package too, listed in its `files` (npm adds a file named LICENSE of its
+          # own accord, but neither LICENSE-MIT nor LICENSE-APACHE, nor THIRD-PARTY-LICENSES.txt).
+          node -e '
+            const fs = require("node:fs"), path = require("node:path")
+            for (const dir of fs.readdirSync("npm")) {
+              const file = path.join("npm", dir, "package.json")
+              const data = JSON.parse(fs.readFileSync(file, "utf8"))
+              for (const f of ["LICENSE-MIT", "LICENSE-APACHE", "THIRD-PARTY-LICENSES.txt"]) fs.copyFileSync(f, path.join("npm", dir, f))
+              data.files = [...new Set([...(data.files || []), "LICENSE-MIT", "LICENSE-APACHE", "THIRD-PARTY-LICENSES.txt"])]
+              fs.writeFileSync(file, JSON.stringify(data, null, 2) + "\n")
+            }'
+          npx napi pre-publish -t npm
+          npm publish --access public
