@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+The same package as 0.1.1, published again under the maintainer's new contact address; 0.1.1 is withdrawn from npm.
+`repository.url` in package.json is in the form npm writes (`git+https://...git`).
+
 ## 0.1.1
 
 The first version on npm, as `@goldnode/tenslib` (`npm install @goldnode/tenslib`): npm refused the name `tenslib` as

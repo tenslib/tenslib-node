@@ -1,6 +1,6 @@
 {
   "name": "@goldnode/tenslib",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publishConfig": {
     "access": "public"
   },
@@ -19,7 +19,7 @@
   "license": "MIT OR Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/tenslib/tenslib-node"
+    "url": "git+https://github.com/tenslib/tenslib-node.git"
   },
   "keywords": [
     "llm",
