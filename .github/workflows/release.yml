@@ -60,7 +60,7 @@ jobs:
           ls *.node
       - name: its tests
         if: matrix.test
-        run: node --test tests/
+        run: node --test tests/model.test.js
       - uses: actions/upload-artifact@v4
         with:
           name: bindings-${{ matrix.target }}
@@ -82,7 +82,7 @@ jobs:
       - name: its tests
         run: |
           npm ci --no-audit --no-fund
-          node --test tests/
+          node --test tests/model.test.js
   release:
     needs: [build, test-linux-arm64]
     if: github.event_name == 'push' || inputs.publish

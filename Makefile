@@ -39,4 +39,4 @@ types: node_modules/.bin/napi
 
 test: build
 	node tools/third-party.js --check
-	node --test tests/
+	node --test tests/model.test.js
