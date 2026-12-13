@@ -1,6 +1,16 @@
 # Changelog
 
+## 0.1.1
+
+The first version on npm, as `@goldnode/tenslib` (`npm install @goldnode/tenslib`): npm refused the name `tenslib` as
+too like another package's. Its platform packages are `@goldnode/tenslib-<platform>`. The package is 0.1.0's, with the
+tests and the release workflow as they were made to pass on GitHub's machines.
+
 ## 0.1.0
+
+0.1.0 was tagged and released on GitHub, but not published on npm under its name (its platform packages, published as
+`@tenslib/tenslib-<platform>`, are not used).
+
 
 The first version: language models run in process (tenslib 0.1, through tensserve's engine, the path `tensrun serve`
 takes), with the API of tenslib for Python.

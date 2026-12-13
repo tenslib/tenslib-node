@@ -1,6 +1,6 @@
 {
-  "name": "tenslib",
-  "version": "0.1.0",
+  "name": "@goldnode/tenslib",
+  "version": "0.1.1",
   "publishConfig": {
     "access": "public"
   },
@@ -42,7 +42,7 @@
       "aarch64-apple-darwin",
       "x86_64-pc-windows-msvc"
     ],
-    "packageName": "@tenslib/tenslib"
+    "packageName": "@goldnode/tenslib"
   },
   "scripts": {
     "build": "napi build --platform --release",

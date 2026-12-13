@@ -1,6 +1,6 @@
 # Each version tag pushed here (v0.1.0) is released: the native module built for each platform and tested there, a
 # GitHub Release made (titled "tenslib-node <version>", its text that version's section of CHANGELOG.md, with the
-# modules), and npm given the platform packages (@tenslib/tenslib-<platform>, each holding its module) and the package
+# modules), and npm given the platform packages (@goldnode/tenslib-<platform>, each holding its module) and the package
 # `tenslib`, which names them as optional dependencies so that npm installs the one that matches.
 #
 # - Linux modules are built with napi-rs's cross toolchain (--use-napi-cross: glibc 2.17), so that they load on old

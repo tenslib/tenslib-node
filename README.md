@@ -5,11 +5,11 @@ and reranking, from GGUF files and Hugging Face model directories, on the CPU or
 take the shape of OpenAI's API, so what you know from it carries over, with no server in between.
 
 ```bash
-npm install tenslib
+npm install @goldnode/tenslib
 ```
 
 ```js
-import { Model } from "tenslib"            // or: const { Model } = require("tenslib")
+import { Model } from "@goldnode/tenslib"   // or: const { Model } = require("@goldnode/tenslib")
 
 const model = await Model.open("Qwen3-0.6B-Q8_0.gguf")              // a GGUF file or a Hugging Face model directory
 // or: await Model.pull("Qwen/Qwen3-0.6B-GGUF:Q8_0")                // by its name on the Hugging Face Hub

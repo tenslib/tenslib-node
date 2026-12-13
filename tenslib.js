@@ -1,6 +1,6 @@
 // tenslib for Node: language models run in your own process.
 //
-//   const { Model } = require("tenslib")            // or: import { Model } from "tenslib"
+//   const { Model } = require("@goldnode/tenslib")   // or: import { Model } from "@goldnode/tenslib"
 //   const model = await Model.open("Qwen3-0.6B-Q8_0.gguf")
 //   const reply = await model.chat({ messages: [{ role: "user", content: "Hi" }], max_tokens: 200 })
 //   for await (const piece of model.chatStream({ messages: "Tell me a story" })) process.stdout.write(piece.text)
