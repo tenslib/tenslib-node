@@ -54,6 +54,11 @@ jobs:
           rustup target add ${{ matrix.target }}
           rustc --version
       - name: the module
+        env:
+          # napi's cross toolchain for arm64 Linux (an old GCC, so that the module runs on glibc 2.17) does not define
+          # __ARM_ARCH for assembly, which ring's needs (ring: the TLS of Hugging Face downloads). It applies to that
+          # target alone.
+          CFLAGS_aarch64_unknown_linux_gnu: "-D__ARM_ARCH=8"
         run: |
           npm ci --no-audit --no-fund
           npx napi build --platform --release --target ${{ matrix.target }} ${{ matrix.flags }}
