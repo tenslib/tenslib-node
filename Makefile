@@ -4,7 +4,8 @@
 #   ascii     comments and Markdown hold ASCII characters only (COMMENTING.md)
 #   clippy    clippy and the crate's lints (see [lints] in Cargo.toml) pass
 #   build     the native module is built (optimised) for this platform, beside index.js, which napi-rs writes
-#   types     tenslib.d.ts is well-formed TypeScript
+#   types     tenslib.d.ts is well-formed TypeScript, for a program with no other types than the language's own, and a program with
+#             a browser's (which has AbortSignal and URL, as Node's types do) can use it (tests/types.ts)
 #   test      the tests pass (node --test), and THIRD-PARTY-LICENSES.txt is what tools/third-party.js writes for the
 #             crates the lock names
 #
@@ -35,7 +36,7 @@ build: node_modules/.bin/napi
 	npx napi build --platform --release
 
 types: node_modules/.bin/napi
-	npx tsc --noEmit --strict --target es2022 --lib es2022,dom tenslib.d.ts
+	npm run --silent types
 
 test: build
 	node tools/third-party.js --check

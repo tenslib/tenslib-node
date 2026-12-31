@@ -54,5 +54,5 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           npx napi build --platform --release
-          npx tsc --noEmit --strict --target es2022 --lib es2022 tenslib.d.ts
+          npm run --silent types
           node --test tests/model.test.js

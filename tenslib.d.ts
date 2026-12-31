@@ -33,8 +33,19 @@ export interface ChatRequest {
   [field: string]: unknown
 }
 
-/** A picture: a PNG or JPEG file's path, or its bytes (a `Buffer` is one). */
-export type Image = string | URL | Uint8Array
+// `URL` and `AbortSignal` are described here by what is used of them, so that these types need neither Node's (@types/node) nor a
+// browser's: a program that has them passes its own.
+
+/** A picture: a PNG or JPEG file's path or `file:` `URL`, or its bytes (a `Buffer` is one). */
+export type Image = string | { readonly href: string; readonly protocol: string } | Uint8Array
+
+/** An `AbortSignal`, as `new AbortController().signal` is one. */
+export interface Signal {
+  readonly aborted: boolean
+  throwIfAborted(): void
+  addEventListener(type: "abort", listener: () => void, options?: { once?: boolean }): void
+  removeEventListener(type: "abort", listener: () => void): void
+}
 
 /** A whole reply. */
 export interface Reply {
@@ -101,7 +112,7 @@ export interface DownloadProgress {
 export interface DownloadOptions {
   onProgress?: (progress: DownloadProgress) => void
   /** Stops the download when aborted; the next one goes on from there. */
-  signal?: AbortSignal
+  signal?: Signal
 }
 
 /** Where a model is served, and to whom. */
