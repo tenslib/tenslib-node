@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2.0
+
+Built on tenslib 0.6.5 (0.1.2 had tenslib 0.1.0). What that brings, in short; tenslib's own changelog has the figures:
+
+- **Apple silicon Macs use their own graphics** (Metal). `device: "metal"` asks for it, and `"auto"` takes it where it is there.
+- **Pictures**: `images` in a chat request, as files or bytes, or OpenAI's `image_url` parts with the picture inside. The model is opened with `projector: true`
+  (its own), or the path of its projector file.
+- **A server**: `model.serve({ port: 8080 })` gives other programs OpenAI's API, as `tensrun serve` does, from the model you have open. `promptCacheGb` keeps other
+  conversations in memory, for a server with several.
+- **`model.close()`** frees a model's memory, the graphics card's too, when you say so. JavaScript would otherwise do it at a time of its own choosing.
+- **Downloads report their progress and can be stopped**: `onProgress` and an `AbortSignal` as `signal`, for `pull` and `Model.pull`.
+- **Mixtures of experts larger than the graphics card are much faster**: the card keeps the experts a reply is using (`expertStore` sets how much memory they get), and long
+  prompts are read a block of the model at a time.
+- **Guessing ahead** with a smaller model (`draft`, `draftMax`) or with the model's own block for it (`mtp`).
+- New models: NemoChonk Nano, and gemma-4-12B-it from its Hugging Face directory. Many that ran before are much faster.
+- In the fast mode a reply can differ from 0.1.2's in its wording. The exact mode's are the same, but for Spark X2.5's: it now follows its publisher's model more
+  closely.
+- Fixed: tool calls of the Gemma 4 models. A tool without parameters failed the request, and an object or a list among the arguments came out cut off.
+- Fixed: on Windows a downloaded model was stored twice, unless Developer Mode was on. Downloads of open models also failed where the computer held an expired
+  Hugging Face token.
+
 ## 0.1.2
 
 The same package as 0.1.1, published again under the maintainer's new contact address; 0.1.1 is withdrawn from npm.

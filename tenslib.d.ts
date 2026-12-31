@@ -28,8 +28,13 @@ export interface ChatRequest {
   tools?: unknown[]
   tool_choice?: unknown
   response_format?: unknown
+  /** Pictures shown with the last user message, for a model that can see: PNG or JPEG files by their paths, or their bytes. */
+  images?: Image | Image[]
   [field: string]: unknown
 }
+
+/** A picture: a PNG or JPEG file's path, or its bytes (a `Buffer` is one). */
+export type Image = string | URL | Uint8Array
 
 /** A whole reply. */
 export interface Reply {
@@ -53,7 +58,7 @@ export interface Piece {
 
 /** How a model is run. */
 export interface ModelOptions {
-  /** "auto" (the first NVIDIA GPU where there is one, else the CPU), "cpu", "cuda" or "cuda:N". */
+  /** "auto" (the first NVIDIA GPU, or an Apple silicon Mac's own, where there is one, else the CPU), "cpu", "cuda", "cuda:N" or "metal". */
   device?: string
   /** "fast" (the default), "exact" (float32 throughout: the same reply on every machine) or "fp4". */
   mode?: "fast" | "exact" | "fp4"
@@ -67,6 +72,58 @@ export interface ModelOptions {
   thinking?: boolean
   /** The model's name in replies (default: the file or directory name). */
   id?: string
+  /**
+   * With it, a model that can sees pictures: its projector file (`mmproj-....gguf`), or `true` for its own (the one beside a GGUF
+   * file; a Hugging Face directory holds its own).
+   */
+  projector?: string | boolean
+  /** A smaller model of the same family that guesses ahead for this one (its path). */
+  draft?: string
+  /** The most tokens `draft` guesses at a time (3). */
+  draftMax?: number
+  /** The model's own block for guessing ahead, where its file has one: `true`, or how many tokens at a time. */
+  mtp?: boolean | number
+  /** For a mixture of experts larger than the GPU, the GPU memory for the experts in use: "auto", "off" or GiB. */
+  expertStore?: "auto" | "off" | number
+  /** Memory, in GiB, that remembers other conversations, for a model that goes back and forth between several (0). */
+  promptCacheGb?: number
+}
+
+/** What a download reports: `done` and `total` bytes of `file` while it is received (`total` where the Hub says). */
+export interface DownloadProgress {
+  event: "have" | "receiving" | "received"
+  file: string
+  done?: number
+  total?: number | null
+}
+
+/** How a download goes. */
+export interface DownloadOptions {
+  onProgress?: (progress: DownloadProgress) => void
+  /** Stops the download when aborted; the next one goes on from there. */
+  signal?: AbortSignal
+}
+
+/** Where a model is served, and to whom. */
+export interface ServeOptions {
+  /** The address to listen on (default "127.0.0.1": this computer alone). */
+  host?: string
+  /** The port (default 8080); 0 takes a free one. */
+  port?: number
+  /** A key every request must carry (`Authorization: Bearer ...`). */
+  apiKey?: string
+  /** Whether a browser that opens `server.url` gets a page to chat on (default true). */
+  chatPage?: boolean
+}
+
+/** A model being served over HTTP with OpenAI's API. It keeps the program running until it is closed. */
+export declare class Server {
+  /** Its address, to which OpenAI's clients add `/v1`. */
+  readonly url: string
+  /** Whether it still answers. */
+  readonly running: boolean
+  /** Stops the server; resolves when its port is free. */
+  close(): Promise<void>
 }
 
 /** A reply as it is generated. */
@@ -83,16 +140,22 @@ export declare class Model {
   readonly path: string
   readonly id: string
   static open(path: string, options?: ModelOptions): Promise<Model>
-  static pull(name: string, options?: ModelOptions): Promise<Model>
+  static pull(name: string, options?: ModelOptions & DownloadOptions): Promise<Model>
   chat(request: ChatRequest): Promise<Reply>
   chatStream(request: ChatRequest): Stream
   embed(input: string | string[], request?: Record<string, unknown>): Promise<Float32Array[]>
   rerank(query: string, documents: string[], options?: { topN?: number }): Promise<{ index: number; relevance_score: number }[]>
+  serve(options?: ServeOptions): Promise<Server>
+  /**
+   * Closes the model and frees its memory. Call it before opening another in its place: JavaScript frees what is no longer used only when it
+   * likes. `await using` does it at the end of a block.
+   */
+  close(): Promise<void>
   readonly info: Record<string, unknown>
 }
 
 /** Downloads a model by its Hub name into the Hugging Face cache; resolves to the path to open. */
-export declare function pull(name: string): Promise<string>
+export declare function pull(name: string, options?: DownloadOptions): Promise<string>
 
 /** A model that cannot be opened or run, or a download that failed. */
 export declare class TenslibError extends Error {}

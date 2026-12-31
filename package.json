@@ -1,10 +1,10 @@
 {
   "name": "@goldnode/tenslib",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "publishConfig": {
     "access": "public"
   },
-  "description": "Language models run in your own Node process: chat with streaming, tools and structured output, embeddings and reranking, from GGUF files and Hugging Face directories, on the CPU or an NVIDIA GPU.",
+  "description": "Language models run in your own Node process: chat with streaming, tools and structured output, embeddings and reranking, pictures and a server for other programs, from GGUF files and Hugging Face directories, on the CPU, an NVIDIA GPU or a Mac's own.",
   "main": "tenslib.js",
   "types": "tenslib.d.ts",
   "files": [
@@ -28,6 +28,7 @@
     "chat",
     "embeddings",
     "cuda",
+    "metal",
     "napi"
   ],
   "engines": {

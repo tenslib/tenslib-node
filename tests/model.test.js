@@ -6,7 +6,7 @@ const assert = require("node:assert/strict")
 const fs = require("node:fs")
 const os = require("node:os")
 const path = require("node:path")
-const { Model, Stream, pull, RequestError, TenslibError } = require("../tenslib.js")
+const { Model, Server, Stream, pull, RequestError, TenslibError } = require("../tenslib.js")
 const { tinyModel } = require("./tiny.js")
 
 const file = tinyModel()
@@ -142,6 +142,96 @@ test("options of another name or type are refused", async () => {
   await assert.rejects(pull(123), TypeError)
 })
 
+test("a draft guesses ahead and the exact reply is the same", async () => {
+  // The model as its own draft. (On the CPU the exact mode may leave a draft unused, and says so.)
+  const alone = await Model.open(file, { device: "cpu", mode: "exact" })
+  const drafted = await Model.open(file, { device: "cpu", mode: "exact", draft: file, draftMax: 2 })
+  const ask = { messages: "Hello", max_tokens: 20, temperature: 0 }
+  assert.equal((await drafted.chat(ask)).content, (await alone.chat(ask)).content)
+  const without = await Model.open(file, { device: "cpu", mtp: true, expertStore: "off", promptCacheGb: 0.1 })
+  assert.ok(without.info.warnings.some((w) => /mtp|next-token/i.test(w)), JSON.stringify(without.info.warnings))
+  await assert.rejects(Model.open(file, { draft: "missing.gguf" }), /draft missing.gguf/)
+  await assert.rejects(Model.open(file, { draft: file, draftMax: 0 }), /at least one token/)
+  await assert.rejects(Model.open(file, { expertStore: -1 }), /expertStore/)
+  await assert.rejects(Model.open(file, { expertStore: "some" }), TenslibError)
+})
+
+// A PNG of one red pixel.
+const red = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR42mP4z8AAAAMBAQD3A0FDAAAAAElFTkSuQmCC", "base64")
+
+test("pictures reach the model, and a model without a projector refuses them", async () => {
+  const picture = path.join(path.dirname(file), "red.png")
+  fs.writeFileSync(picture, red)
+  for (const images of [red, [red], picture, [picture], new Uint8Array(red)]) {
+    // Refused for want of a projector: the picture itself was read and understood.
+    await assert.rejects(model.chat({ messages: "What is this?", images, max_tokens: 4 }), (e) => e instanceof RequestError && /projector/.test(e.message))
+  }
+  await assert.rejects(model.chat({ messages: "What is this?", images: "missing.png" }), /ENOENT/)
+  await assert.rejects(model.chat({ messages: "What is this?", images: 7 }), TypeError)
+  await assert.rejects(model.chat({ messages: [{ role: "system", content: "Hi" }], images: red }), /no user message/)
+  // Closed before its picture was read: nothing comes, and nothing is left behind.
+  const stream = model.chatStream({ messages: "What is this?", images: picture })
+  stream.close()
+  for await (const _ of stream) assert.fail("a piece of a closed stream")
+  assert.equal(stream.reply, null)
+  await assert.rejects(Model.open(file, { device: "cpu", projector: true }), /mmproj/)
+})
+
+// A request to a server: its status and its body as text.
+async function ask(server, where, body, key) {
+  const headers = { "Content-Type": "application/json", ...(key ? { Authorization: `Bearer ${key}` } : {}) }
+  const answer = await fetch(server.url + where, body ? { method: "POST", headers, body: JSON.stringify(body) } : { headers })
+  return [answer.status, await answer.text()]
+}
+
+test("a served model answers as the model does", async () => {
+  const exact = await Model.open(file, { device: "cpu", mode: "exact", id: "tiny" })
+  const body = { messages: [{ role: "user", content: "Hello" }], max_tokens: 8, temperature: 0 }
+  const server = await exact.serve({ port: 0 })
+  assert.ok(server instanceof Server && server.running && /^http:\/\/127\.0\.0\.1:[1-9]\d*$/.test(server.url))
+  const [status, text] = await ask(server, "/v1/chat/completions", body)
+  assert.equal(status, 200)
+  assert.equal(JSON.parse(text).choices[0].message.content, (await exact.chat(body)).content)
+  assert.match((await ask(server, "/"))[1], /<html/)
+  const port = Number(new URL(server.url).port)
+  await assert.rejects(exact.serve({ port }), TenslibError)
+  await Promise.all([server.close(), server.close()])
+  assert.equal(server.running, false)
+  await assert.rejects(ask(server, "/v1/models"))
+  // The port is free again, and a key and no page are as asked for.
+  const keyed = await exact.serve({ port, apiKey: "secret", chatPage: false })
+  assert.equal((await ask(keyed, "/v1/chat/completions", body))[0], 401)
+  assert.equal((await ask(keyed, "/v1/chat/completions", body, "secret"))[0], 200)
+  assert.equal((await ask(keyed, "/", undefined, "secret"))[0], 404)
+  await keyed.close()
+  await assert.rejects(exact.serve({ port: 0, apiKey: "" }), TypeError)
+})
+
+test("a closed model is gone, and says so", async () => {
+  const one = await Model.open(file, { device: "cpu" })
+  const stream = one.chatStream({ messages: "Hello", max_tokens: 30, ...letters })
+  // A reply under way ends as it would have.
+  await Promise.all([one.close(), (async () => { for await (const _ of stream); })()])
+  assert.equal(stream.reply.usage.completion_tokens, 30)
+  await one.close()
+  await assert.rejects(one.chat({ messages: "Hello" }), (e) => e instanceof TenslibError && /closed/.test(e.message))
+  await assert.rejects(one.embed("a"), /closed/)
+  await assert.rejects(one.serve({ port: 0 }), /closed/)
+  assert.throws(() => one.info, TenslibError)
+  if (Symbol.asyncDispose) assert.equal(typeof one[Symbol.asyncDispose], "function")
+})
+
+test("a server keeps the program running until it is closed", () => {
+  const program = `
+    const { Model } = require(${JSON.stringify(require.resolve("../tenslib.js"))})
+    Model.open(${JSON.stringify(file)}, { device: "cpu" }).then((m) => m.serve({ port: 0 })).then((server) => {
+      console.log("serving")
+      setTimeout(() => server.close().then(() => console.log("closed")), 300).unref()
+    })`
+  const run = require("node:child_process").spawnSync(process.execPath, ["-e", program], { encoding: "utf8", timeout: 30000 })
+  assert.deepEqual([run.status, run.stdout], [0, "serving\nclosed\n"], run.stderr)
+})
+
 test("a refused request is a RequestError with OpenAI's fields", async () => {
   await assert.rejects(model.chat({ messages: [{ role: "user" }] }), (e) => {
     assert.ok(e instanceof RequestError && e instanceof TenslibError)
@@ -180,6 +270,8 @@ test("a model opens by its Hub name from the cache, without the network", async 
     assert.equal(pulled.id, "tens-test/tiny:F32")
     assert.equal((await pulled.chat({ messages: "Hello", max_tokens: 3, ...letters })).usage.completion_tokens, 3)
     await assert.rejects(pull("not a repository name"), RequestError)
+    const stopped = AbortSignal.abort(new Error("changed my mind"))
+    await assert.rejects(Model.pull("tens-test/tiny:F32", { signal: stopped }), /changed my mind/)
   } finally {
     delete process.env.HF_HUB_CACHE
     delete process.env.HF_HUB_OFFLINE

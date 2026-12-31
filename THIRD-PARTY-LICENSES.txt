@@ -246,6 +246,40 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ====================================================================================================
+block2 0.6.2
+licence: MIT
+https://github.com/madsmtm/objc2
+====================================================================================================
+
+(the licence file of https://github.com/madsmtm/objc2, which this crate's package does not carry)
+
+Copyright 2026 Mads Marquart
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+====================================================================================================
 bytes 1.12.2
 licence: MIT
 https://github.com/tokio-rs/bytes
@@ -726,6 +760,40 @@ https://github.com/RustCrypto/traits
 ====================================================================================================
 
 Copyright (c) 2017 Artyom Pavlov
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+====================================================================================================
+dispatch2 0.3.1
+licence: Zlib OR Apache-2.0 OR MIT
+https://github.com/madsmtm/objc2
+====================================================================================================
+
+(the licence file of https://github.com/madsmtm/objc2, which this crate's package does not carry)
+
+Copyright 2026 Mads Marquart
 
 Permission is hereby granted, free of charge, to any
 person obtaining a copy of this software and associated
@@ -2561,6 +2629,176 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ====================================================================================================
+objc2 0.6.5
+licence: MIT
+https://github.com/madsmtm/objc2
+====================================================================================================
+
+(the licence file of https://github.com/madsmtm/objc2, which this crate's package does not carry)
+
+Copyright 2026 Mads Marquart
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+====================================================================================================
+objc2-core-foundation 0.3.2
+licence: Zlib OR Apache-2.0 OR MIT
+https://github.com/madsmtm/objc2
+====================================================================================================
+
+(the licence file of https://github.com/madsmtm/objc2, which this crate's package does not carry)
+
+Copyright 2026 Mads Marquart
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+====================================================================================================
+objc2-encode 4.1.0
+licence: MIT
+https://github.com/madsmtm/objc2
+====================================================================================================
+
+(the licence file of https://github.com/madsmtm/objc2, which this crate's package does not carry)
+
+Copyright 2026 Mads Marquart
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+====================================================================================================
+objc2-foundation 0.3.2
+licence: MIT
+https://github.com/madsmtm/objc2
+====================================================================================================
+
+(the licence file of https://github.com/madsmtm/objc2, which this crate's package does not carry)
+
+Copyright 2026 Mads Marquart
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+====================================================================================================
+objc2-metal 0.3.2
+licence: Zlib OR Apache-2.0 OR MIT
+https://github.com/madsmtm/objc2
+====================================================================================================
+
+(the licence file of https://github.com/madsmtm/objc2, which this crate's package does not carry)
+
+Copyright 2026 Mads Marquart
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+====================================================================================================
 once_cell 1.21.4
 licence: MIT OR Apache-2.0
 https://github.com/matklad/once_cell
@@ -3167,7 +3405,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ====================================================================================================
-tenschat 0.4.2
+tenschat 0.5.2
 licence: MIT OR Apache-2.0
 https://github.com/tenslib/tenschat
 ====================================================================================================
@@ -3280,7 +3518,7 @@ SOFTWARE.
   forms in `src/wire/known.rs` and the templates of the tests were written for this library.
 
 ====================================================================================================
-tensformats 0.3.3
+tensformats 0.4.1
 licence: MIT OR Apache-2.0
 https://github.com/tenslib/tensformats
 ====================================================================================================
@@ -3428,7 +3666,7 @@ SOFTWARE.
 ```
 
 ====================================================================================================
-tenslib 0.1.0
+tenslib 0.6.5
 licence: MIT OR Apache-2.0
 https://github.com/tenslib/tenslib
 ====================================================================================================
@@ -3516,7 +3754,7 @@ a directory gives the hyperparameters transformers would. The code is this libra
 files it follows. The Apache License 2.0 is in LICENSE-APACHE.
 
 ====================================================================================================
-tensmath 0.1.2
+tensmath 0.2.0
 licence: MIT OR Apache-2.0
 https://github.com/tensmath/tensmath
 ====================================================================================================
@@ -3586,7 +3824,7 @@ The decoders in `src/quant/` and the fast products in `src/packing.rs` and `src/
 compute what ggml and llama.cpp compute for the same bytes.
 
 ====================================================================================================
-tensmath-cuda 0.2.7
+tensmath-cuda 0.3.2
 licence: MIT OR Apache-2.0
 https://github.com/tensmath/tensmath-cuda
 ====================================================================================================
@@ -3656,7 +3894,78 @@ The decoders in `src/quant/` and the fast products in `src/packing.rs` and `src/
 compute what ggml and llama.cpp compute for the same bytes.
 
 ====================================================================================================
-tensmem 0.11.1
+tensmath-metal 0.2.1
+licence: MIT OR Apache-2.0
+https://github.com/tensmath/tensmath-metal
+====================================================================================================
+
+MIT License
+
+Copyright (c) 2026 Nick Reynolds (goldnode)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+----------------------------------------------------------------------------------------------------
+tensmath-metal's NOTICE.md
+----------------------------------------------------------------------------------------------------
+
+# Notices
+
+tensmath-metal is under the MIT licence or the Apache License 2.0, at your option (LICENSE-MIT, LICENSE-APACHE). One
+part of it is copied from another work under the MIT licence, whose notice below goes with that part.
+
+## ggml's lookup tables
+
+`kernels/iq.metal` holds the lookup tables of ggml's IQ formats (the grids and the sign table), and
+`kernels/linear.metal` two more written as constants (`iq4nl_value`: the 16 values of IQ4_NL and IQ4_XS; `fp4_value`:
+the 16 values of MXFP4), for the GPU's decoders, as tensmath's `src/generated/ggml_tables.rs` has them. Their values are copied from ggml's `src/ggml-common.h`
+(https://github.com/ggml-org/ggml). ggml's licence:
+
+```text
+MIT License
+
+Copyright (c) 2023-2026 The ggml authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+The decoders and fast products in `kernels/` are written here, to compute what tensmath computes (and so what ggml
+and llama.cpp compute) for the same bytes.
+
+====================================================================================================
+tensmem 0.12.0
 licence: MIT OR Apache-2.0
 https://github.com/tenslib/tensmem
 ====================================================================================================
@@ -3684,7 +3993,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ====================================================================================================
-tensserve 0.1.0
+tensserve 0.5.1
 licence: MIT OR Apache-2.0
 https://github.com/tenslib/tensserve
 ====================================================================================================
@@ -3712,7 +4021,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ====================================================================================================
-tenstok 0.3.3
+tenstok 0.4.1
 licence: MIT OR Apache-2.0
 https://github.com/tenslib/tenstok
 ====================================================================================================
@@ -3756,8 +4065,10 @@ as llama.cpp's code does (`src/llama-vocab.cpp`, `src/unicode.cpp`), so that a t
 `src/gguf.rs`, `src/eog.rs` and `src/split/`. The table of pre-tokenizers (`src/generated/pre.rs`: the names a
 file may give, the flags each sets and the patterns each cuts text with) is llama.cpp's own list, from those two
 files. `src/hf_vocab.rs` writes the vocabulary keys that llama.cpp's converter writes for a SentencePiece model
-(`conversion/base.py`, `conversion/bert.py`, `gguf-py/gguf/vocab.py`). Each place cites the llama.cpp commit and
-file it follows. llama.cpp's licence:
+and for a byte-level BPE `tokenizer.json` (`conversion/base.py`, `conversion/bert.py`, `gguf-py/gguf/vocab.py`); the
+text the converter encodes to name a BPE pre-tokenizer, and its table of the resulting hashes
+(`src/generated/vocab.rs`), are the converter's own (`convert_hf_to_gguf.py`). Each place cites the llama.cpp commit
+and file it follows. llama.cpp's licence:
 
 ```text
 MIT License
@@ -3848,9 +4159,6 @@ LICENSE-APACHE.
   `encoder.py`), which every byte-level vocabulary is written with.
 - A SentencePiece vocabulary and its normalization map (`precompiled_charsmap`) are SentencePiece's
   (https://github.com/google/sentencepiece, Apache License 2.0).
-- llama.cpp runs some of its split patterns with the C++ standard library's `std::regex`. `src/split/stl.rs` gives
-  what GCC's libstdc++ gives for them (its ECMAScript grammar and its match iteration), which was read to find out
-  what that is.
 
 ====================================================================================================
 thiserror 2.0.21

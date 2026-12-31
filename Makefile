@@ -35,7 +35,7 @@ build: node_modules/.bin/napi
 	npx napi build --platform --release
 
 types: node_modules/.bin/napi
-	npx tsc --noEmit --strict --target es2022 --lib es2022 tenslib.d.ts
+	npx tsc --noEmit --strict --target es2022 --lib es2022,dom tenslib.d.ts
 
 test: build
 	node tools/third-party.js --check

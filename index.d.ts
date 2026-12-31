@@ -28,12 +28,33 @@ export declare class ChatStream {
   close(): void
 }
 
+/** A download from the Hugging Face Hub, which can be stopped. */
+export declare class Download {
+  /** A download that has not begun. */
+  constructor()
+  /**
+   * Stops the download: its promise is rejected within a mebibyte. What arrived stays in the cache, and the next one
+   * goes on from there.
+   */
+  stop(): void
+  /**
+   * Finds the model a Hugging Face repository name means and downloads it into the Hugging Face cache where it is not
+   * there, on a thread of its own: with `cachedFirst`, a copy already in the cache is used without asking the Hub;
+   * without, the Hub's listing decides. Resolves to the path to open. `progress` is called with each event as JSON
+   * text: `{"event": "have" | "receiving" | "received", "file": ..., "done": ..., "total": ...}`.
+   *
+   * # Errors
+   *
+   * None here: the promise is rejected when the name is not one or the download fails.
+   */
+  run(name: string, cachedFirst: boolean, progress?: Tell | undefined | null): Promise<string>
+}
+
 /** A model opened in this process. */
 export declare class Model {
   /**
    * Opens the model at `path` (a GGUF file, the first part of a split one, or a Hugging Face model directory) as
-   * `id`, with `options` as JSON (`device`, `mode`, `context`, `gpuMemoryGb`, `chatTemplate`, `thinking`), on a
-   * thread of its own.
+   * `id`, with `options` as JSON (`Options`, by their camelCase names), on a thread of its own.
    *
    * # Errors
    *
@@ -66,19 +87,47 @@ export declare class Model {
    */
   rerank(request: string): Promise<string>
   /**
+   * Serves the model at `address` (`127.0.0.1:8080`; port 0 takes a free one) on threads of its own, until closed.
+   *
+   * # Errors
+   *
+   * The address cannot be listened on (a port in use, say).
+   */
+  serve(address: string, apiKey: string | undefined | null, chatPage: boolean): Server
+  /**
    * What the model is, as JSON text: the engine's description, and `id`, `path`, `kind` (`chat` or
    * `embedding`), `device` and `warnings`.
+   *
+   * # Errors
+   *
+   * The model is closed.
    */
   info(): string
+  /**
+   * Closes the model and frees its memory, on a thread of its own: at once, or when the replies under way and the
+   * servers that use it have ended.
+   *
+   * # Errors
+   *
+   * A thread that cannot be started.
+   */
+  close(): Promise<void>
 }
 
 /**
- * Finds the model a Hugging Face repository name means and downloads it into the Hugging Face cache where it is not
- * there, on a thread of its own: with `cachedFirst`, a copy already in the cache is used without asking the Hub;
- * without, the Hub's listing decides. Resolves to the path to open.
- *
- * # Errors
- *
- * None here: the promise is rejected when the name is not one or the download fails.
+ * A model served over HTTP from this process (`Model.serve`): tensserve's server, the one behind `tensrun serve`, on
+ * threads of its own. It answers from the same engine as `Model.chat`, so requests from both take turns.
  */
-export declare function pull(name: string, cachedFirst: boolean): Promise<string>
+export declare class Server {
+  /** Where it listens: `http://127.0.0.1:8080`. */
+  get address(): string
+  /**
+   * Stops the server; the promise is settled when it has ended and its port is free. A reply under way ends at its
+   * next token.
+   *
+   * # Errors
+   *
+   * A thread that cannot be started.
+   */
+  close(): Promise<void>
+}
